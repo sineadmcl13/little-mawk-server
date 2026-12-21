@@ -1,0 +1,29 @@
+{
+  "rules": [
+    {
+      "ruleName": "getUser",
+      "request": {
+        "all": [
+          { "compare": "endpoint", "operator": "equal", "value": "/users/42" }
+        ]
+      },
+      "response": {
+        "code": 200,
+        "body": { "id": 42, "name": "Ada Lovelace" }
+      }
+    },
+    {
+      "ruleName": "teapot",
+      "request": {
+        "any": [
+          { "compare": "endpoint", "operator": "equal", "value": "/coffee" },
+          { "compare": "endpoint", "operator": "equal", "value": "/espresso" }
+        ]
+      },
+      "response": {
+        "code": 418,
+        "body": "I'm a teapot"
+      }
+    }
+  ]
+}
