@@ -13,7 +13,8 @@ describe("rulesValidator", () => {
         { description: "should pass for single rule", input: testInputValues.testInputSingleRule },
         { description: "should pass for rule using 'all'", input: testInputValues.testInputSingleRuleWithAll },
         { description: "should pass for rule using 'any", input: testInputValues.testInputSingleRuleWithAny },
-        { description: "should pass for multiple rules", input: testInputValues.testInputMultipleRuleWithAny}
+        { description: "should pass for multiple rules", input: testInputValues.testInputMultipleRuleWithAny},
+        { description: "should pass for a JSON response body", input: testInputValues.testInputJsonBody }
       ];
     
       tests.forEach(({description, input}) => {
