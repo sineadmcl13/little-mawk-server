@@ -1,12 +1,11 @@
 //this will read the json file into the ruleConfig object at startup
 const defaultRules = require('../config/rules.json')
 const { Engine } = require('json-rules-engine')
-const rulesEngine = new Engine()
 const validator = require('./rulesValidator')
 const logger = require('../config/logging');
 
 
-function addParsedRules(rulesConfig) { 
+function addParsedRules(rulesEngine, rulesConfig) { 
   rulesConfig.rules.forEach( pr => {
     let newRule = {
       name: pr.ruleName,
@@ -49,7 +48,7 @@ function addParsedRules(rulesConfig) {
 
 }
 
-function addDefaultErrorRule() { 
+function addDefaultErrorRule(rulesEngine) { 
   rulesEngine.addRule({
     conditions: {
       any: [
@@ -69,10 +68,12 @@ function addDefaultErrorRule() {
 
 
 function build(rules=defaultRules){
+  // A fresh engine per build, so rule sets never leak between builds
+  const rulesEngine = new Engine()
   if(validator.isRuleSetValid(rules)){
-    addParsedRules(rules);
+    addParsedRules(rulesEngine, rules);
   } else {
-    addDefaultErrorRule();
+    addDefaultErrorRule(rulesEngine);
   }
   return rulesEngine;
 }

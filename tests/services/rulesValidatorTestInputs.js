@@ -199,3 +199,19 @@ exports.testResponseMissingCodeField = {
   }
 ]
 }
+exports.testInputJsonBody = {
+  rules: [
+    {
+      ruleName: "jsonRule",
+      request: {
+        all: [
+          { compare: "endpoint", value: "/users/42", operator: "equal" }
+        ]
+      },
+      response: {
+        code: 200,
+        body: { id: 42, name: "Ada Lovelace" }
+      }
+    }
+  ]
+}

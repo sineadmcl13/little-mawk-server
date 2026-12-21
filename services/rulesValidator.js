@@ -80,7 +80,7 @@ const response = {
       required: true
     },
     body: {
-      type: "string",
+      type: ["string", "object", "array"],
       required: true
     }
   },
